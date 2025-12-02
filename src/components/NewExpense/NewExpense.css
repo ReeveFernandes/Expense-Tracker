@@ -1,38 +1,42 @@
 .new-expense {
-  background-color: #a892ee;
+  background-color: rgba(255,255,255,0.03);
   padding: 1rem;
-  margin: 2rem auto;
-  width: 50rem;
-  max-width: 95%;
+  width: 100%;
   border-radius: 12px;
   text-align: center;
-  box-shadow: 0 1px 8px rgba(0, 0, 0, 0.25);
+  box-shadow: 0 6px 20px rgba(10, 64, 12, 0.06);
 }
+/* ensure the new-expense container doesn't overflow the sidebar */
+.new-expense { max-width: 100%; box-sizing: border-box; }
 
 .new-expense button {
   font: inherit;
   cursor: pointer;
-  padding: 1rem 2rem;
-  border: 1px solid #40005d;
-  background-color: #40005d;
-  color: white;
-  border-radius: 12px;
+  padding: 0.75rem 1.25rem;
+  border: none;
+  background: linear-gradient(180deg, var(--secondary) 0%, var(--primary) 100%);
+  color: var(--bg);
+  border-radius: 10px;
   margin-right: 1rem;
+  transition: transform 150ms ease, box-shadow 150ms ease;
 }
 
 .new-expense button:hover,
 .new-expense button:active {
-  background-color: #510674;
-  border-color: #510674;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px rgba(10, 64, 12, 0.1);
 }
 
 .new-expense button.alternative {
-  color: #220131;
-  border-color: transparent;
+  color: var(--text);
+  border-color: rgba(10,64,12,0.06);
   background-color: transparent;
+  border: 1px solid rgba(10,64,12,0.06);
+  padding: 0.5rem 0.9rem;
+  border-radius: 10px;
 }
 
 .new-expense button.alternative:hover,
 .new-expense button.alternative:active {
-  background-color: #ddb3f8;
+  background-color: rgba(10,64,12,0.06);
 }

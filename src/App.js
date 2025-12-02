@@ -1,4 +1,5 @@
 import React, {useState} from "react";
+import "./App.css";
 import DisplayExpenses from "./components/Expenses/DisplayExpenses";
 import NewExpense from "./components/NewExpense/NewExpense";
 
@@ -35,15 +36,28 @@ const App = () => {
 
   const addExpenseHandler = expense => {
     setExpenses(prevExpenses => {
-      return [expense, ...expenses]
+      return [expense, ...prevExpenses];
     });
   }
 
   return (
-  <div>
-     <NewExpense onAddExpense = {addExpenseHandler} />
-     <DisplayExpenses expenses_list={expenses} />
-  
+  <div className="App">
+    <header className="App-header">
+      <div className="App-header-inner">
+        <div className="App-title">Expense Tracker</div>
+      </div>
+    </header>
+
+    <main className="App-main">
+      <aside className="App-sidebar">
+        <NewExpense onAddExpense={addExpenseHandler} />
+      </aside>
+
+      <section className="App-content">
+        <DisplayExpenses expenses={expenses} />
+      </section>
+    </main>
+
   </div>
  );
 };
