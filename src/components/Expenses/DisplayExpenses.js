@@ -7,36 +7,36 @@ import ExpensesChart from "./ExpensesChart";
 
 function DisplayExpenses(props) {
 
-  const [filterYear, setFilteredYear] = useState('2020');
+  const currentYear = new Date().getFullYear().toString();
+  const [filterYear, setFilteredYear] = useState(currentYear);
 
-  const filterChangeHandler = year => {
-    setFilteredYear(year);  
-    // console.log("Year");
-    // console.log(year);
-  }
+  const filterChangeHandler = year => setFilteredYear(year);
 
-  const filteredExpenses = props.expenses_list.filter(expense => expense.date.getFullYear().toString() == filterYear);
+  const filteredExpenses = (props.expenses || []).filter(expense => expense.date.getFullYear().toString() === filterYear);
 
   return (
     <div>
 
       <Card className="expenses">
 
-        <ExpensesFilter selected={filterYear} onFilterChange={filterChangeHandler}/>
+        <div className="expenses-top">
+          <ExpensesFilter selected={filterYear} onFilterChange={filterChangeHandler} years={[...new Set((props.expenses || []).map(e => e.date.getFullYear().toString()))].sort((a,b) => b-a)} />
+          <ExpensesChart className="expenses-chart" expenses={filteredExpenses} />
+        </div>
 
-        <ExpensesChart expenses={filteredExpenses} />
-
-        {filteredExpenses.length === 0 && (<p>Mo expenses found.</p>)}
+        {filteredExpenses.length === 0 && (<p>No expenses found.</p>)}
         
         {
           filteredExpenses.length > 0 && 
           (filteredExpenses.map((i) => (
           <ExpenseItem
             key={i.id}
+            id={i.id}
             title={i.title}
             amount={i.amount}
             date={i.date}
-          /> 
+            onDelete={props.onDeleteExpense}
+          />
         ))
         )}
 
